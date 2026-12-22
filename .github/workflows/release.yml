@@ -20,7 +20,6 @@ on:
           - '8.3'
           - '8.4'
           - '8.5'
-          - '8.6'
       force:
         type: choice
         description: 'Force recreate images'
@@ -31,7 +30,9 @@ on:
           - 'false'
 
 env:
-  PHP_VERSIONS: '8.2,8.3,8.4,8.5,8.6'
+  # PHP 8.6 is temporarily removed: protobuf (needs 5.38.0) and grpc (needs grpc/grpc#44296) have no stable
+  # release that compiles on 8.6 yet. Revert the commit that added this comment to bring it back.
+  PHP_VERSIONS: '8.2,8.3,8.4,8.5'
   GHCR_SLUG: ghcr.io/toshy/php
 
 permissions: {}
